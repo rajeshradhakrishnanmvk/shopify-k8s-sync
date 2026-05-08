@@ -21,11 +21,26 @@ spec:
                 secretKeyRef:
                   name: shopify-creds
                   key: store
+            # ── Auth method: OAuth client credentials (recommended) ──
+            - name: SHOPIFY_CLIENT_ID
+              valueFrom:
+                secretKeyRef:
+                  name: shopify-creds
+                  key: client_id
+                  optional: true
+            - name: SHOPIFY_CLIENT_SECRET
+              valueFrom:
+                secretKeyRef:
+                  name: shopify-creds
+                  key: client_secret
+                  optional: true
+            # ── Auth method: Legacy direct token ──
             - name: SHOPIFY_TOKEN
               valueFrom:
                 secretKeyRef:
                   name: shopify-creds
                   key: token
+                  optional: true
             - name: SHOPIFY_API_VERSION
               value: "2024-01"
             - name: PRODUCT_SOURCE

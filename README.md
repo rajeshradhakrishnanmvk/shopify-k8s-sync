@@ -29,12 +29,41 @@ You'll need:
 
 ### Step 1: Get Your Shopify Credentials
 
-1. Log into your Shopify Admin panel
+There are two ways to authenticate. **Use Option A (OAuth) — it's the modern, recommended method.**
+
+---
+
+#### Option A: OAuth Client Credentials (RECOMMENDED ✅)
+
+This is Shopify's newer auth method. You create an app in the Partner Dashboard and get a **Client ID** and **Client Secret**. The worker exchanges these for a short-lived token at startup — more secure, auto-refreshes.
+
+1. Go to **[partners.shopify.com](https://partners.shopify.com)** and log in
+2. Click **Apps** (left sidebar) → **Create app**
+3. Choose **"Build a custom app for a single store"** (or "Custom app")
+4. Give it a name like `k8s-product-sync`
+5. Under **Configuration** → **Admin API integration**, click **Configure**
+6. Under **Admin API access scopes**, check:
+   - ✅ `write_products`
+   - ✅ `read_products`
+7. Click **Save**
+8. You'll see two values. Copy BOTH:
+   - **Client ID** (looks like `shp_xxxxx`)
+   - **Client Secret** (looks like `shpss_xxxxx`)
+
+> ⚠️ **Save both values somewhere safe.** You'll need them in Step 4. The client secret is shown only once.
+
+---
+
+#### Option B: Legacy Admin API Token (Simple but older method)
+
+Use this if Option A doesn't work for you, or if you already have a token.
+
+1. Log into your **Shopify Admin** panel
 2. Go to **Settings** (bottom left) → **Apps and sales channels**
 3. Click **Develop apps** (top right)
 4. Click **Create an app**, name it `k8s-sync`
 5. Under **Configuration** → **Admin API integration**, click **Configure**
-6. Under **Admin API access scopes**, check these boxes:
+6. Under **Admin API access scopes**, check:
    - ✅ `write_products`
    - ✅ `read_products`
 7. Click **Save**, then click **Install app**
@@ -68,12 +97,23 @@ metadata:
 type: Opaque
 stringData:
   store: "YOUR-STORE-NAME.myshopify.com"    # ← Change this
-  token: "shpat_YOUR_TOKEN_HERE"             # ← Change this
+
+  # ── Pick ONE auth method below ──
+
+  # Option A: OAuth client credentials (RECOMMENDED)
+  client_id: "shp_YOUR_CLIENT_ID"            # ← Paste your Client ID
+  client_secret: "shpss_YOUR_SECRET"         # ← Paste your Client Secret
+
+  # Option B: Legacy Admin API token
+  # If using this, leave client_id + client_secret empty.
+  # token: "shpat_YOUR_TOKEN_HERE"           # ← Uncomment and set this
 ```
 
-Replace with your actual values:
-- `store` → the store name from Step 2
-- `token` → the API token from Step 1
+> 💡 **If you used Option A (OAuth):** fill in `client_id` and `client_secret`. Leave `token` commented out.
+> 
+> 💡 **If you used Option B (legacy token):** uncomment the `token` line and paste your token. Leave `client_id` and `client_secret` empty.
+>
+> The worker automatically detects which method you configured.
 
 ### Step 5: Add Your Products
 
@@ -257,11 +297,12 @@ kubectl logs $LATEST
 
 | Problem | Likely Fix |
 |---------|-----------|
-| `401 Unauthorized` | Token is wrong or expired. Redo Step 1. |
+| `401 Unauthorized` | OAuth: check client_id + client_secret are correct. Legacy: check token is valid and has `write_products` scope. |
 | `403 Forbidden` | Token doesn't have `write_products` scope. Check Step 1. |
 | `Job not scheduled` | Check `kubectl describe cronjob shopify-product-sync` |
 | Products not appearing | Check logs first. If `DRY_RUN=true`, set to `false`. |
 | `ImagePullBackOff` | Docker image not pushed or registry is private. Check Step 7. |
+| `"Invalid API key"` | You're using a legacy token but the worker expects OAuth. Set `SHOPIFY_CLIENT_ID` + `SHOPIFY_CLIENT_SECRET` **or** `SHOPIFY_TOKEN` — not both. |
 
 ---
 
