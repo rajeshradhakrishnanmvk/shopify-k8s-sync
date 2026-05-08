@@ -1,0 +1,65 @@
+[
+  {
+    "title": "Ergonomic Office Chair Pro",
+    "body_html": "<p>Premium mesh-back office chair with lumbar support and adjustable armrests. Designed for all-day comfort.</p><ul><li>Breathable mesh back</li><li>4D adjustable armrests</li><li>135° recline with tension control</li></ul>",
+    "vendor": "ErgoWorks",
+    "product_type": "Furniture",
+    "status": "draft",
+    "tags": ["office", "ergonomic", "chair", "premium"],
+    "variants": [
+      {"price": "349.99", "sku": "ERG-PRO-001", "inventory_quantity": 50, "option1": "Black"},
+      {"price": "349.99", "sku": "ERG-PRO-002", "inventory_quantity": 30, "option1": "Gray"}
+    ],
+    "images": [
+      {"src": "https://placehold.co/600x600/333/fff?text=Office+Chair+Pro"}
+    ]
+  },
+  {
+    "title": "Noise-Cancelling Wireless Earbuds",
+    "body_html": "<p>True wireless earbuds with active noise cancellation, 8-hour battery life, and IPX5 water resistance.</p><p><strong>Features:</strong> ANC, Transparency mode, touch controls, USB-C fast charging.</p>",
+    "vendor": "SoundWave",
+    "product_type": "Electronics",
+    "status": "active",
+    "tags": ["audio", "wireless", "earbuds", "noise-cancelling"],
+    "variants": [
+      {"price": "129.99", "sku": "SW-NC-001", "inventory_quantity": 200, "option1": "Matte Black"},
+      {"price": "129.99", "sku": "SW-NC-002", "inventory_quantity": 150, "option1": "Arctic White"}
+    ]
+  },
+  {
+    "title": "Mechanical Keyboard — Cherry MX Blue",
+    "body_html": "<p>Tenkeyless mechanical keyboard with Cherry MX Blue switches, per-key RGB backlighting, and aluminum frame.</p>",
+    "vendor": "KeyCraft",
+    "product_type": "Electronics",
+    "status": "draft",
+    "tags": ["keyboard", "mechanical", "gaming", "rgb"],
+    "variants": [
+      {"price": "149.99", "sku": "KC-MXB-001", "inventory_quantity": 75, "option1": "Dark Gray"},
+      {"price": "159.99", "sku": "KC-MXB-002", "inventory_quantity": 40, "option1": "White"}
+    ]
+  },
+  {
+    "title": "Insulated Stainless Steel Water Bottle — 1L",
+    "body_html": "<p>Double-wall vacuum insulated bottle. Keeps drinks cold for 24 hours or hot for 12. BPA-free, leak-proof lid.</p>",
+    "vendor": "HydroCore",
+    "product_type": "Accessories",
+    "status": "active",
+    "tags": ["bottle", "hydration", "stainless-steel", "eco-friendly"],
+    "variants": [
+      {"price": "34.99", "sku": "HC-BTL-001", "inventory_quantity": 500, "option1": "Ocean Blue"},
+      {"price": "34.99", "sku": "HC-BTL-002", "inventory_quantity": 400, "option1": "Forest Green"},
+      {"price": "34.99", "sku": "HC-BTL-003", "inventory_quantity": 350, "option1": "Coral Red"}
+    ]
+  },
+  {
+    "title": "USB-C Docking Station — 12-in-1",
+    "body_html": "<p>Universal USB-C hub with dual HDMI, 3x USB-A, 2x USB-C, SD/microSD, Gigabit Ethernet, and 100W PD pass-through.</p><p>Compatible with Windows, macOS, and Linux.</p>",
+    "vendor": "PortHub",
+    "product_type": "Electronics",
+    "status": "draft",
+    "tags": ["dock", "usb-c", "hub", "work-from-home"],
+    "variants": [
+      {"price": "79.99", "sku": "PH-DOCK-001", "inventory_quantity": 120, "option1": "Space Gray"}
+    ]
+  }
+]
