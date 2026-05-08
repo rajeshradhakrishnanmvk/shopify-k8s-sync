@@ -1,0 +1,48 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: shopify-product-sync
+spec:
+  schedule: "0 * * * *"   # every hour — tweak as needed
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 3
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          containers:
+          - name: sync
+            image: your-registry/shopify-sync:latest   # ← build & push this
+            env:
+            - name: SHOPIFY_STORE
+              valueFrom:
+                secretKeyRef:
+                  name: shopify-creds
+                  key: store
+            - name: SHOPIFY_TOKEN
+              valueFrom:
+                secretKeyRef:
+                  name: shopify-creds
+                  key: token
+            - name: SHOPIFY_API_VERSION
+              value: "2024-01"
+            - name: PRODUCT_SOURCE
+              value: "/data/products.json"
+            volumeMounts:
+            - name: products
+              mountPath: /data
+              readOnly: true
+            resources:
+              requests:
+                cpu: 50m
+                memory: 64Mi
+              limits:
+                cpu: 200m
+                memory: 128Mi
+          volumes:
+          - name: products
+            configMap:
+              name: shopify-products
+          restartPolicy: OnFailure
